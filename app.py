@@ -18,6 +18,14 @@ model.fit(X_train, y_train)
 app = FastAPI()
 
 class IrisInput(BaseModel):
+    """Input features for Iris flower prediction.
+
+    Attributes:
+        sepal_length: The length of the sepal.
+        sepal_width: The width of the sepal.
+        petal_length: The length of the petal.
+        petal_width: The width of the petal.
+    """
     sepal_length: float
     sepal_width: float
     petal_length: float
@@ -25,6 +33,14 @@ class IrisInput(BaseModel):
 
 @app.post("/predict")
 def predict(data: IrisInput):
+    """Predicts the Iris flower species.
+
+    Args:
+        data: The input features for the Iris flower.
+
+    Returns:
+        A dictionary containing the predicted species name.
+    """
     x = [[
         data.sepal_length,
         data.sepal_width,
@@ -36,6 +52,11 @@ def predict(data: IrisInput):
 
 @app.get("/", response_class=HTMLResponse)
 def home():
+    """Returns the home page of the Iris Predictor app.
+
+    Returns:
+        An HTML response containing the home page.
+    """
     return """
     <!DOCTYPE html>
     <html>
